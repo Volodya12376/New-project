@@ -11,11 +11,14 @@ from django.views.generic import (
     TemplateView,
 )
 
+class HomeView(TemplateView):
+    template_name = "home.html"
+
 class RezumeListView(ListView):
     model = Rezume
     template_name = "rezume.html"
-    context_object_name = "Rezume"
-
+    context_object_name = "rezumes"
+    ordering = ["-id"]
 
 class RezumeDetailView(DetailView):
     model = Rezume
@@ -28,3 +31,8 @@ class RezumeCreate(CreateView):
     template_name = "rezume_create.html"
     context_object_name = "Rezume"
     
+class RezumeUpdateView(UpdateView):
+    model = Rezume
+    form_class = RezumeForm
+    template_name = "rezume_update.html"
+    success_url = reverse_lazy("rezume_list")
