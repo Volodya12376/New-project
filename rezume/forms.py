@@ -2,7 +2,7 @@ from .models import Rezume
 from django import forms
 
 class RezumeForm(forms.ModelForm):
-    class meta:
+    class Meta:
         model = Rezume
         fields = [
             "name",
@@ -29,10 +29,10 @@ class RezumeForm(forms.ModelForm):
                 "class": "form-control",
                 "placeholder": "Місце проживання",
             }),
-            "email": forms.EmailInput(
-                attrs={"class": "form-control",},
-                format="%Y-%m-%dT%H:%M",
-            ),
+            "email": forms.EmailInput(attrs={
+                "class": "form-control",
+                "placeholder": "Email",
+            }),
             "profesion": forms.TextInput(attrs={
                 "class": "form-control",
                 "placeholder": "Професія",

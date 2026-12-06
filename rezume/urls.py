@@ -26,11 +26,10 @@ from .views import (
 )
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('home/', HomeView.as_view(), name="Home"),
-    path('rezumecreate/', RezumeCreateView(), name="Create"),
-    path('rezumelist/', RezumeListView.as_view(), name="List"),
-    path('rezumedetail/', RezumeDetailView.as_view(), name="Detail"),
-    path('rezumedelete/', HomeView.as_view.as_view(), name="Home"),
-    path('rezumeupdate/', RezumeUpdateView.as_view(), name="Update"),
+    path('', HomeView.as_view(), name='home'),
+    path('rezumes/', RezumeListView.as_view(), name='rezume_list'),
+    path('rezumecreate/', RezumeCreateView.as_view(), name='Create'),
+    path('rezume/<int:pk>/', RezumeDetailView.as_view(), name='rezume_detail'),
+    path('rezume/<int:pk>/update/', RezumeUpdateView.as_view(), name='rezume_update'),
+    path('rezume/<int:pk>/delete/', RezumeDeleteView.as_view(), name='rezume_delete'),
 ]
