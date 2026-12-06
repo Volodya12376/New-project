@@ -23,16 +23,23 @@ class RezumeListView(ListView):
 class RezumeDetailView(DetailView):
     model = Rezume
     template_name = "rezume_detail.html"
-    context_object_name = "Rezume"
+    context_object_name = "rezume"
 
-class RezumeCreate(CreateView):
+
+class RezumeCreateView(CreateView):
     model = Rezume
     form_class = RezumeForm
     template_name = "rezume_create.html"
-    context_object_name = "Rezume"
-    
+    success_url = reverse_lazy("rezume_list")
+
+
 class RezumeUpdateView(UpdateView):
     model = Rezume
     form_class = RezumeForm
     template_name = "rezume_update.html"
+    success_url = reverse_lazy("rezume_list")
+
+class RezumeDeleteView(DeleteView):
+    model = Rezume
+    template_name = "rezume_confirm_delete.html"
     success_url = reverse_lazy("rezume_list")
