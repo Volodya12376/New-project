@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+
+{% block title %}Головна{% endblock %}
+
+{% block content %}
+
+<div class="text-center">
+    <h1>Створи своє резюме</h1>
+    <p class="lead">Простий сервіс для створення резюме</p>
+
+    <a href="{% url 'rezume_create' %}" class="btn btn-primary">
+        Створити резюме
+    </a>
+
+    <a href="{% url 'rezume_list' %}" class="btn btn-secondary">
+        Переглянути резюме
+    </a>
+</div>
+
+{% endblock %}

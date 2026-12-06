@@ -1,0 +1,49 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ rezume.name }}{% endblock %}
+
+{% block content %}
+
+<div class="card shadow">
+    <div class="card-body">
+
+        <h1>{{ rezume.name }}</h1>
+
+        <hr>
+
+        <p><strong>Вік:</strong> {{ rezume.age }}</p>
+        <p><strong>Професія:</strong> {{ rezume.profesion }}</p>
+        <p><strong>Email:</strong> {{ rezume.email }}</p>
+        <p><strong>Місто:</strong> {{ rezume.geo }}</p>
+
+        <h4>Про себе</h4>
+        <p>{{ rezume.description }}</p>
+
+        <h4>Освіта</h4>
+        <p>{{ rezume.education }}</p>
+
+        <h4>Досвід роботи</h4>
+        <p>{{ rezume.experience }}</p>
+
+        <hr>
+
+        <a href="{% url 'rezume_update' rezume.pk %}"
+           class="btn btn-warning">
+            Редагувати
+        </a>
+
+        <a href="{% url 'rezume_delete' rezume.pk %}"
+           class="btn btn-danger">
+            Видалити
+        </a>
+
+        <a href="{% url 'rezume_list' %}"
+           class="btn btn-secondary">
+            Назад
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

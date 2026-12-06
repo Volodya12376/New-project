@@ -1,0 +1,24 @@
+
+{% extends "base.html" %}
+
+{% block title %}Редагування резюме{% endblock %}
+
+{% block content %}
+
+<h1>Редагування резюме</h1>
+
+<form method="post" class="card card-body shadow">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-warning">
+        Зберегти
+    </button>
+
+    <a href="{% url 'rezume_list' %}" class="btn btn-secondary mt-2">
+        Скасувати
+    </a>
+</form>
+
+{% endblock %}

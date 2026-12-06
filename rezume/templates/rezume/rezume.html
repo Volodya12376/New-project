@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+
+{% block title %}Список резюме{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Резюме</h1>
+
+<a href="{% url 'rezume_create' %}" class="btn btn-success mb-3">
+    Створити резюме
+</a>
+
+<div class="row">
+
+{% for rezume in rezumes %}
+
+<div class="col-md-4 mb-3">
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h5>{{ rezume.name }}</h5>
+            <p>{{ rezume.profesion }}</p>
+            <p>{{ rezume.geo }}</p>
+
+            <a href="{% url 'rezume_detail' rezume.pk %}"
+               class="btn btn-primary">
+                Детальніше
+            </a>
+
+        </div>
+    </div>
+</div>
+
+{% empty %}
+<p>Резюме поки немає.</p>
+{% endfor %}
+
+</div>
+
+{% endblock %}
